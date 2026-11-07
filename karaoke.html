@@ -133,6 +133,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 #recordingStatus{overflow-wrap:anywhere}
 #downloadRecording{display:inline-block;margin-top:12px}
 </style>
+  <link rel="stylesheet" href="static/css/buscador.css?v=1">
 </head>
 <body>
 <main>
@@ -181,6 +182,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   </div>
 </section>
 <p class="note">Atajos: Espacio = reproducir/pausar · ← → = saltar · Inicio = volver al principio · M = silencio · F = pantalla completa · Esc = salir.</p>
+
+<section class="panel" id="buscadorPanel" aria-labelledby="bkTitle">
+  <h2 id="bkTitle">Buscar canción</h2>
+  <div class="bk-search" role="search">
+    <label for="bkQuery" class="bk-sr">Buscar canción o artista</label>
+    <input id="bkQuery" type="search" maxlength="200" placeholder="Busca una canción o artista…" autocomplete="off" spellcheck="false">
+    <button id="bkGo" type="button">Buscar</button>
+  </div>
+  <div id="bkRecent" class="bk-recent" hidden></div>
+  <p id="bkStatus" class="msg" role="status" aria-live="polite">Escribe una canción o artista para ver letras disponibles.</p>
+  <ul id="bkResults" class="bk-results"></ul>
+  <p class="note">Letras desde LRCLIB; la disponibilidad depende de su catálogo. Elige «Cantar» para cargar la letra y luego selecciona tu audio o video.</p>
+</section>
 
 <section class="panel">
   <h2>1. Selecciona el audio</h2>
@@ -836,7 +850,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   });
 
 
-  const API_BASE_URL=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'':'https://benja-karaoque-api.onrender.com';
+  const API_BASE_URL=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'':'https://benja-karaoque-api.onrender.com';window.__BENJA_API_BASE__=API_BASE_URL;
   const lyricsTrack=$('lyricsTrack');
   const lyricsArtist=$('lyricsArtist');
   const findLyricsBtn=$('findLyrics');
@@ -978,5 +992,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   checkApiStatus();
 })();
 </script>
+  <script src="static/js/buscador.js?v=1" defer></script>
 </body>
 </html>

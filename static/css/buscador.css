@@ -1,0 +1,82 @@
+/* Buscador estilo KaraFun - Benja Karaoke */
+#buscadorPanel {
+  --bk-bg: rgba(16, 16, 30, 0.94);
+  --bk-card: rgba(255, 255, 255, 0.06);
+  --bk-card-hover: rgba(255, 255, 255, 0.11);
+  --bk-border: rgba(255, 255, 255, 0.14);
+  --bk-text: #f4f4fb;
+  --bk-muted: #a9a9c4;
+  --bk-accent: #ff2d95;
+  --bk-accent-2: #7c4dff;
+  --bk-ok: #2ee59d;
+  background: var(--bk-bg);
+  color: var(--bk-text);
+  border: 1px solid var(--bk-border);
+  border-radius: 18px;
+  padding: 1.25rem;
+}
+#buscadorPanel h2 { color: var(--bk-text); margin-top: 0; }
+#buscadorPanel .msg { color: var(--bk-muted); min-height: 1.4em; }
+#buscadorPanel .msg.error { color: #ff8aa1; }
+#buscadorPanel .note { color: var(--bk-muted); font-size: 0.85rem; }
+
+.bk-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.bk-search { display: flex; gap: 0.6rem; align-items: stretch; }
+.bk-search input[type="search"] {
+  flex: 1 1 auto; min-width: 0; margin: 0; padding: 0.95rem 1.2rem;
+  font-size: 1.1rem; color: var(--bk-text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--bk-border); border-radius: 999px;
+}
+.bk-search input[type="search"]::placeholder { color: var(--bk-muted); }
+.bk-search input[type="search"]:focus-visible { outline: 2px solid var(--bk-accent); outline-offset: 2px; }
+
+.bk-search button, .bk-sing {
+  width: auto; margin: 0; padding: 0.7rem 1.4rem; border: 0; border-radius: 999px;
+  color: #fff; font-weight: 700; cursor: pointer;
+  background: linear-gradient(135deg, var(--bk-accent), var(--bk-accent-2));
+}
+.bk-search button:focus-visible, .bk-sing:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.bk-recent { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.7rem 0 0; }
+.bk-recent[hidden] { display: none; }
+.bk-recent-label { color: var(--bk-muted); font-size: 0.85rem; }
+.bk-chip {
+  width: auto; margin: 0; padding: 0.3rem 0.8rem; font-size: 0.85rem; cursor: pointer;
+  color: var(--bk-text); background: transparent;
+  border: 1px solid var(--bk-border); border-radius: 999px;
+}
+.bk-chip:hover { background: var(--bk-card-hover); }
+.bk-chip-clear { color: var(--bk-muted); border-style: dashed; }
+
+.bk-results { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.bk-item {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.9rem; align-items: center;
+  padding: 0.75rem 1rem; background: var(--bk-card);
+  border: 1px solid var(--bk-border); border-radius: 14px;
+}
+.bk-item:hover { background: var(--bk-card-hover); }
+.bk-title, .bk-sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-sub { color: var(--bk-muted); font-size: 0.85rem; }
+.bk-meta { display: flex; gap: 0.6rem; align-items: center; }
+.bk-time { color: var(--bk-muted); font-variant-numeric: tabular-nums; }
+.bk-badge {
+  padding: 0.15rem 0.6rem; font-size: 0.75rem; border-radius: 999px;
+  color: var(--bk-muted); border: 1px solid var(--bk-border); white-space: nowrap;
+}
+.bk-badge-sync { color: var(--bk-ok); border-color: var(--bk-ok); }
+.bk-actions { display: flex; gap: 0.8rem; align-items: center; }
+.bk-yt { color: var(--bk-text); font-size: 0.85rem; text-decoration: underline; white-space: nowrap; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bk-item, .bk-chip { transition: background 0.15s ease; }
+}
+@media (max-width: 640px) {
+  #buscadorPanel { padding: 0.9rem; }
+  .bk-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .bk-actions { grid-column: 1 / -1; justify-content: space-between; }
+}
